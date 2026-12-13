@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Солнца ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            text-align: center;
+            position: relative;
+        }
+        .intro {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease-in-out;
+            padding: 20px;
+        }
+        .container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1.5s ease-in-out forwards;
+            padding: 40px 20px;
+            max-width: 800px;
+            z-index: 10;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: -webkit-linear-gradient(#ff758c, #ff7eb3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+        p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #d1d1d1;
+            text-align: left;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            color: #fff;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 117, 140, 0.6);
+        }
+        .photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ff758c;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(255, 117, 140, 0.5);
+        }
+        .heart {
+            position: absolute;
+            color: #ff758c;
+            font-size: 20px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Первый экран -->
+    <div class="intro" id="intro">
+        <h1>Привет, Солнце ❤️</h1>
+        <p class="text-center">У меня есть для тебя кое-что важное...</p>
+        <button class="btn" onclick="showContent()">Нажми сюда</button>
+    </div>
+
+    <!-- Второй экран -->
+    <div class="container" id="content">
+        <!-- Замени ссылку на фото ниже -->
+        <img src="photo.jpg" alt="Наше фото" class="photo">
+        
+        <h1>С Годовщиной, Солнце!</h1>
+        
+        <p>Вот и прошел целый год с того момента, как мы начали этот путь вместе. Честно говоря, я даже не заметил, как ты стала той частью моей жизни, без которой я уже не представляю свой день. Этот год с тобой пролетел как один миг, и я хочу сказать тебе спасибо за каждый момент.</p>
+        
+        <p>Спасибо, что ты рядом, что выдерживаешь мои загоны, поддерживаешь в любых ситуациях и просто делаешь меня счастливым. Ты мой самый близкий человек, и мне безумно повезло, что мы встретились. Я очень хочу, чтобы это «вместе» длилось как можно дольше, и чтобы впереди у нас было еще много таких годов.</p>
+
+        <p>Ты лучшее, что со мной случилось за это время. Я тебя очень сильно люблю.</p>
+        
+        <button class="btn" onclick="showLove()">Еще кое-что...</button>
+    </div>
+
+    <script>
+        function showContent() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('content').style.display = 'flex';
+            createHearts();
+        }
+
+        function showLove() {
+            alert('Я тебя очень сильно люблю! 💖');
+        }
+
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
